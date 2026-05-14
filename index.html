@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmland Alarm System - Motion Detection</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚨 Farmland Alarm System</h1>
+            <p class="subtitle">Real-time Motion Detection & Alert System</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- System Status -->
+            <div class="card status-card">
+                <h2>System Status</h2>
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="systemStatus">Initializing...</span>
+                </div>
+                <button id="toggleSystem" class="btn btn-primary">Start Monitoring</button>
+            </div>
+
+            <!-- Camera Feed Simulation -->
+            <div class="card camera-card">
+                <h2>📹 Camera Feed</h2>
+                <div class="camera-view" id="cameraView">
+                    <canvas id="motionCanvas" width="640" height="480"></canvas>
+                </div>
+                <div class="detection-info">
+                    <span>Last Detection: <strong id="lastDetection">None</strong></span>
+                </div>
+                <div class="recording-controls">
+                    <button id="takeSnapshot" class="btn btn-secondary">📸 Take Snapshot</button>
+                    <button id="toggleRecording" class="btn btn-secondary">🎥 Start Recording</button>
+                    <button id="viewRecordings" class="btn btn-secondary">📁 View Recordings (<span id="recordingsCount">0</span>)</button>
+                </div>
+            </div>
+
+            <!-- Alert Settings -->
+            <div class="card settings-card">
+                <h2>⚙️ Alert Settings</h2>
+                <div class="setting-group">
+                    <label for="sensitivity">Detection Sensitivity:</label>
+                    <input type="range" id="sensitivity" min="1" max="10" value="5">
+                    <span id="sensitivityValue">5</span>
+                </div>
+                <div class="setting-group">
+                    <label for="alertType">Alert Type:</label>
+                    <select id="alertType">
+                        <option value="sound">Sound Alarm</option>
+                        <option value="notification">Browser Notification</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="detectHumans" checked>
+                        Detect Humans
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="detectAnimals" checked>
+                        Detect Animals
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="autoRecord" checked>
+                        Auto-record on Detection
+                    </label>
+                </div>
+            </div>
+
+            <!-- Alert Log -->
+            <div class="card log-card">
+                <h2>📋 Alert Log</h2>
+                <div class="log-controls">
+                    <button id="clearLog" class="btn btn-secondary">Clear Log</button>
+                    <button id="exportLog" class="btn btn-secondary">Export Log</button>
+                </div>
+                <div class="alert-log" id="alertLog">
+                    <p class="log-empty">No alerts yet</p>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="card stats-card">
+                <h2>📊 Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Detections</span>
+                        <span class="stat-value" id="totalDetections">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Human Detections</span>
+                        <span class="stat-value" id="humanDetections">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Animal Detections</span>
+    </div>
+
+    <!-- Recordings Modal -->
+    <div id="recordingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📁 Recordings & Snapshots</h2>
+                <button class="modal-close" onclick="alarmSystem.closeRecordingsModal()">×</button>
+            </div>
+            <div id="recordingsContent" class="modal-body">
+                <!-- Content will be dynamically loaded -->
+            </div>
+        </div>
+                        <span class="stat-value" id="animalDetections">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Uptime</span>
+                        <span class="stat-value" id="uptime">00:00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/alarm-system.js"></script>
+</body>
+</html>

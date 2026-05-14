@@ -1,0 +1,14 @@
+# Python Requirements for Farmland Alarm System
+# Install with: pip install -r requirements.txt
+
+# Computer Vision
+opencv-python>=4.5.0
+numpy>=1.19.0
+
+# Image Processing
+Pillow>=8.0.0
+
+# Optional: For advanced features
+# tensorflow>=2.5.0  # For ML-based detection
+# requests>=2.25.0   # For API integrations
+# twilio>=6.0.0      # For SMS alerts
